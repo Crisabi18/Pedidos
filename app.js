@@ -16,12 +16,32 @@ const LS_HISTORIAL = "SURTIDO_HISTORIAL";
 
 let fotosInicio = [];
 let fotosFinal = [];
+let productos = [];
 
-let productos = JSON.parse(
-    localStorage.getItem(LS_PEDIDO)
-) || [];
+const pedidoGuardado =
+JSON.parse(
+    localStorage.getItem(
+        LS_PEDIDO
+    )
+);
+
+if(pedidoGuardado){
+
+    productos =
+        pedidoGuardado.productos || [];
+
+    fotosInicio =
+        pedidoGuardado.fotosInicio || [];
+
+    fotosFinal =
+        pedidoGuardado.fotosFinal || [];
+
+}
 
 let filtroActual = "todos";
+
+console.log("productos:", productos);
+console.log("es array:", Array.isArray(productos));
 
 function guardarPedido(){
 
@@ -120,6 +140,19 @@ function cambiarFiltro(filtro){
     renderProductos();
 }
 
+console.log("productos:", productos);
+console.log("es array:", Array.isArray(productos));
+
+if(!Array.isArray(productos)){
+
+    console.warn(
+        "productos NO es array",
+        productos
+    );
+
+    productos = [];
+
+}
 function renderProductos(){
 
     const lista =
@@ -129,7 +162,9 @@ function renderProductos(){
 
     lista.innerHTML="";
 
-    let datos=[...productos];
+    let datos = Array.isArray(productos)
+    ? [...productos]
+    : [];
 
     const texto=
         document.getElementById("buscar")
@@ -302,6 +337,9 @@ function cerrarModal(){
 
 function guardarProducto(){
 
+    console.log("Guardar producto");
+
+
     const codigo =
     document.getElementById("codigo").value;
 
@@ -468,6 +506,8 @@ function comprimirImagen(file, callback){
 function cargarFotosInicio(event){
 
     const archivos = event.target.files;
+
+    console.log("Foto seleccionada");
 
     Array.from(archivos).forEach(archivo=>{
 
@@ -875,14 +915,8 @@ function confirmarExportar(){
 
 
 // cargar pedido al abrir
-
-const pedidoGuardado =
-JSON.parse(
-localStorage.getItem(
-LS_PEDIDO
-)
-);
-
+productos =
+pedidoGuardado.productos || [];
 if(pedidoGuardado){
 
     productos =
@@ -894,6 +928,16 @@ if(pedidoGuardado){
     fotosFinal =
         pedidoGuardado.fotosFinal || [];
 
+}
+
+if (!Array.isArray(productos)) {
+
+    console.error(
+        "Productos no es array",
+        productos
+    );
+
+    productos = [];
 }
 
 
