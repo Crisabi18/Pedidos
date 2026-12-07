@@ -1,11 +1,10 @@
-const CACHE = "surtido-v1";
+const CACHE = "surtido-v2";
 
 const archivos = [
     "./",
     "./index.html",
     "./pedido.html",
-    "./historial.html",
-    "./styles.css",
+    "./style.css",
     "./app.js"
 ];
 
