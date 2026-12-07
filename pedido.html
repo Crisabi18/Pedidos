@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<link rel="manifest" href="manifest.json">
+
+<title>Control de Surtido</title>
+
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#2563EB">
+
+<meta
+name="apple-mobile-web-app-capable"
+content="yes">
+
+<meta
+name="apple-mobile-web-app-status-bar-style"
+content="default">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+        <div>
+            <h1>Control de Surtido</h1>
+            <p>Toca cada fila para marcar el artículo</p>
+        </div>
+
+        <div class="contador">
+            <span id="contadorTexto">0 / 0</span>
+            <small>seleccionados</small>
+        </div>
+    </div>
+
+    <div class="progreso-container">
+        <div class="progreso" id="barraProgreso"></div>
+    </div>
+
+<section class="card">
+
+    <h3>📸 Evidencia Inicial</h3>
+
+    <input
+        type="file"
+        id="fotosInicio"
+        multiple
+        accept="image/*"
+        capture="environment"
+        onchange="cargarFotosInicio(event)"
+    >
+
+    <div id="galeriaInicio" class="galeria"></div>
+
+</section>
+
+    <div class="buscador">
+
+        <input
+            type="text"
+            id="buscar"
+            placeholder="Buscar producto..."
+            oninput="renderProductos()"
+        >
+
+    </div>
+
+    <div class="filtros">
+
+        <button onclick="cambiarFiltro('todos')" class="activo">
+            Todos
+        </button>
+
+        <button onclick="cambiarFiltro('pendientes')">
+            Pendientes
+        </button>
+
+        <button onclick="cambiarFiltro('listos')">
+            Listos
+        </button>
+
+    </div>
+
+    <!-- <section class="card">
+
+        <h3>Agregar Producto</h3>
+
+        <input
+            type="text"
+            id="codigo"
+            placeholder="Código"
+        >
+
+        <input
+            type="text"
+            id="descripcion"
+            placeholder="Descripción"
+        >
+
+        <input
+            type="number"
+            id="cantidad"
+            placeholder="Cantidad"
+        >
+
+        <button class="btn-principal" onclick="agregarProducto()">
+            Agregar
+        </button>
+
+    </section> -->
+
+    <div id="modalProducto" class="modal oculto">
+
+    <div class="modal-contenido">
+
+        <h2 id="tituloModal">
+            Nuevo Producto
+        </h2>
+
+        <input
+            type="text"
+            id="codigo"
+            placeholder="Código">
+
+        <input
+            type="text"
+            id="descripcion"
+            placeholder="Descripción">
+
+        <input
+            type="number"
+            id="cantidad"
+            placeholder="Cantidad">
+
+        <div class="acciones-modal">
+            <button style="background-color: rgb(29, 186, 29);" onclick="guardarProducto()">
+                Guardar
+            </button>
+
+            <button style="background-color: rgb(227, 57, 57);" onclick="cerrarModal()">
+                Cancelar
+            </button>
+
+            <button
+                onclick="event.stopPropagation(); eliminarProducto('${producto.id}')">
+                🗑️
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <div id="listaProductos"></div>
+
+   <section class="card">
+
+    <h3>📦 Evidencia Final</h3>
+
+    <input
+        type="file"
+        id="fotosFinal"
+        multiple
+        accept="image/*"
+        capture="environment"
+        onchange="cargarFotosFinal(event)"
+    >
+
+    <div id="galeriaFinal" class="galeria"></div>
+
+</section>
+
+</div>
+
+<div class="barra-inferior">
+
+    <button class="btn-reiniciar" onclick="reiniciarPedido()">
+        Reiniciar
+    </button>
+
+    <button
+        class="btn-exportar"
+        onclick="abrirExportar()">
+
+        Exportar Excel
+    </button>
+
+</div>
+
+<button class="fab" onclick="abrirModal()">
++
+</button>
+
+<div id="modalAlerta" class="modal oculto">
+
+    <div class="modal-contenido">
+
+        <h2 id="tituloAlerta">
+        </h2>
+
+        <p id="mensajeAlerta">
+        </p>
+
+        <div class="acciones-modal">
+
+            <button onclick="cerrarAlerta()">
+                Cancelar
+            </button>
+
+            <button id="btnConfirmar">
+                Confirmar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- excel -->
+ <div id="modalExportar"
+class="modal oculto">
+
+<div class="modal-contenido">
+
+<h2>
+Exportar Excel
+</h2>
+
+<input
+type="text"
+id="nombreExcel"
+placeholder="Ej. Pedido Honda Diciembre">
+
+<div class="acciones-modal">
+
+<button onclick="cerrarExportar()">
+Cancelar
+</button>
+
+<button onclick="confirmarExportar()">
+Exportar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
