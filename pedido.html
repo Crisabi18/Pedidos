@@ -21,8 +21,7 @@ content="default">
 </head>
 <body>
 
-<div class="contenedor">
-
+<div class="barra-sup">
     <div class="encabezado">
         <div>
             <h1>Control de Surtido</h1>
@@ -38,23 +37,6 @@ content="default">
     <div class="progreso-container">
         <div class="progreso" id="barraProgreso"></div>
     </div>
-
-<section class="card">
-
-    <h3>📸 Evidencia Inicial</h3>
-
-    <input
-        type="file"
-        id="fotosInicio"
-        multiple
-        accept="image/*"
-        capture="environment"
-        onchange="cargarFotosInicio(event)"
-    >
-
-    <div id="galeriaInicio" class="galeria"></div>
-
-</section>
 
     <div class="buscador">
 
@@ -82,6 +64,28 @@ content="default">
         </button>
 
     </div>
+</div>
+
+<div class="contenedor">
+
+<section class="card">
+
+    <h3>📸 Evidencia Inicial</h3>
+
+    <input
+        type="file"
+        id="fotosInicio"
+        multiple
+        accept="image/*"
+        capture="environment"
+        onchange="cargarFotosInicio(event)"
+    >
+
+    <div id="galeriaInicio" class="galeria"></div>
+
+</section>
+
+    
 
     <!-- <section class="card">
 
@@ -177,6 +181,7 @@ content="default">
 
 <div class="barra-inferior">
 
+
     <button class="btn-reiniciar" onclick="reiniciarPedido()">
         Reiniciar
     </button>
@@ -186,6 +191,14 @@ content="default">
         onclick="abrirExportar()">
 
         Exportar Excel
+    </button>
+
+            <button
+        class="btn-guardar"
+        onclick="abrirGuardarPedido()">
+        
+        Guardar Pedido
+
     </button>
 
 </div>
@@ -219,7 +232,42 @@ content="default">
     </div>
 
 </div>
+<!-- modal guardar pedido -->
+ <div id="modalGuardarPedido" class="modal oculto">
 
+    <div class="modal-contenido">
+
+        <h2>
+            Guardar Pedido
+        </h2>
+
+        <input
+            type="text"
+            id="nombrePedido"
+            placeholder="Ej: Honda Diciembre"
+        >
+
+        <div class="acciones-modal">
+
+            <button
+                onclick="cerrarGuardarPedido()">
+
+                Cancelar
+
+            </button>
+
+            <button
+                onclick="confirmarGuardarPedido()">
+
+                Guardar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 <!-- excel -->
  <div id="modalExportar"
 class="modal oculto">

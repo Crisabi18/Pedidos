@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historial</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="barra-sup">
+
+    <h1>Pedidos Guardados</h1>
+
+</div>
+
+<div class="contenedor">
+
+    <div id="listaHistorial"></div>
+
+</div>
+
+<div id="modalFotos" class="modal oculto">
+
+    <div class="modal-contenido">
+
+        <h2>Fotos del Pedido</h2>
+
+        <div id="contenidoFotos"></div>
+
+        <br>
+
+        <button onclick="cerrarFotos()">
+            Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+<script>
+
+renderHistorial();
+
+</script>
+
+</body>
+</html>

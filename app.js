@@ -14,6 +14,7 @@ let accionPendiente = null;
 const LS_PEDIDO = "SURTIDO_PEDIDO_ACTUAL";
 const LS_HISTORIAL = "SURTIDO_HISTORIAL";
 
+
 let fotosInicio = [];
 let fotosFinal = [];
 let productos = [];
@@ -63,6 +64,62 @@ function guardarPedido(){
     );
 
 }
+
+// historial
+function guardarPedidoEnHistorial(){
+
+    const nombre =
+    prompt(
+        "Nombre del pedido"
+    );
+
+    if(!nombre){
+        return;
+    }
+
+    const historial =
+    JSON.parse(
+        localStorage.getItem(
+            LS_HISTORIAL
+        )
+    ) || [];
+
+    const pedido = {
+
+        id: Date.now(),
+
+        nombre,
+
+        fecha: new Date(),
+
+        productos: [...productos],
+
+        fotosInicio: [...fotosInicio],
+
+        fotosFinal: [...fotosFinal]
+
+    };
+
+    historial.push(
+        pedido
+    );
+
+    localStorage.setItem(
+
+        LS_HISTORIAL,
+
+        JSON.stringify(
+            historial
+        )
+
+    );
+
+    mostrarToast(
+        "Pedido guardado"
+    );
+
+}
+///
 
 function agregarProducto() {
 
@@ -159,6 +216,8 @@ function renderProductos(){
         document.getElementById(
             "listaProductos"
         );
+
+        if(!lista) return;
 
     lista.innerHTML="";
 
@@ -330,6 +389,82 @@ function cerrarModal(){
         .getElementById("modalProducto")
         .classList
         .add("oculto");
+
+}
+
+// MODAL GUARDAR PEDIDO 
+function abrirGuardarPedido(){
+
+    document
+    .getElementById(
+    "modalGuardarPedido"
+    )
+    .classList
+    .remove("oculto");
+
+}
+
+function cerrarGuardarPedido(){
+
+    document
+    .getElementById(
+    "modalGuardarPedido"
+    )
+    .classList
+    .add("oculto");
+
+}
+
+function confirmarGuardarPedido(){
+
+    const nombre =
+    document
+    .getElementById(
+    "nombrePedido"
+    )
+    .value
+    .trim();
+
+    if(!nombre){
+        return;
+    }
+
+    const historial =
+    JSON.parse(
+        localStorage.getItem(
+        LS_HISTORIAL)
+    ) || [];
+
+    historial.push({
+
+        id: Date.now(),
+
+        nombre,
+
+        fecha: new Date(),
+
+        productos:
+        [...productos],
+
+        fotosInicio:
+        [...fotosInicio],
+
+        fotosFinal:
+        [...fotosFinal]
+
+    });
+
+    localStorage.setItem(
+
+        LS_HISTORIAL,
+
+        JSON.stringify(
+            historial
+        )
+
+    );
+
+    cerrarGuardarPedido();
 
 }
 
@@ -536,32 +671,26 @@ function cargarFotosInicio(event){
 function renderFotosInicio(){
 
     const galeria =
-        document.getElementById(
-            "galeriaInicio"
-        );
+    document.getElementById(
+        "galeriaInicio"
+    );
 
-    galeria.innerHTML="";
+    if(!galeria) return;
+
+    galeria.innerHTML = "";
 
     fotosInicio.forEach((foto,index)=>{
 
         galeria.innerHTML += `
-
-        <div class="foto-card">
-
-            <img src="${foto}">
-
-            <button
-            class="borrar-foto"
-            onclick="eliminarFotoInicio(${index})">
-
-            ×
-
-            </button>
-
-        </div>
-
+            <div class="foto-card">
+                <img src="${foto}">
+                <button
+                    class="borrar-foto"
+                    onclick="eliminarFotoInicio(${index})">
+                    ×
+                </button>
+            </div>
         `;
-
     });
 
 }
@@ -613,31 +742,22 @@ function renderFotosFinal(){
         "galeriaFinal"
     );
 
-    galeria.innerHTML="";
+    if(!galeria) return;
 
-    fotosFinal.forEach(
-    (foto,index)=>{
+    galeria.innerHTML = "";
+
+    fotosFinal.forEach((foto,index)=>{
 
         galeria.innerHTML += `
-
-        <div class="foto-card">
-
-            <img src="${foto}">
-
-            <button
-            class="borrar-foto"
-            onclick="
-            eliminarFotoFinal(
-            ${index})">
-
-            ×
-
-            </button>
-
-        </div>
-
+            <div class="foto-card">
+                <img src="${foto}">
+                <button
+                    class="borrar-foto"
+                    onclick="eliminarFotoInicio(${index})">
+                    ×
+                </button>
+            </div>
         `;
-
     });
 
 }
@@ -850,20 +970,180 @@ function cerrarAlerta(){
 
 window.addEventListener("DOMContentLoaded", () => {
 
-    document
-    .getElementById("btnConfirmar")
-    .addEventListener("click", () => {
+    const btnConfirmar =
+    document.getElementById(
+        "btnConfirmar"
+    );
 
-        if (accionPendiente) {
-            accionPendiente();
+    console.log(btnConfirmar);
+
+    if(!btnConfirmar) return;
+
+    btnConfirmar.addEventListener(
+        "click",
+        () => {
+
+            if(accionPendiente){
+
+                accionPendiente();
+
+            }
+
+            cerrarAlerta();
+
         }
-
-        cerrarAlerta();
-
-    });
+    );
 
 });
 
+// render historial 
+function renderHistorial(){
+
+    const lista =
+    document.getElementById(
+        "listaHistorial"
+    );
+
+    if(!lista) return;
+
+    const historial =
+    JSON.parse(
+        localStorage.getItem(
+            LS_HISTORIAL
+        )
+    ) || [];
+
+    lista.innerHTML = "";
+
+    historial.reverse().forEach(
+    pedido => {
+
+       lista.innerHTML += `
+
+<div class="producto">
+
+    <div class="info">
+
+        <div class="descripcion">
+            ${pedido.nombre || "Pedido sin nombre"}
+        </div>
+
+        <small>
+        ${new Date(
+            pedido.fecha
+        ).toLocaleString()}
+        </small>
+
+        <br>
+
+        <small>
+        ${pedido.productos?.length || 0}
+        productos
+        </small>
+
+        <br>
+
+        <small>
+        ${pedido.fotosInicio?.length || 0}
+        fotos inicio
+        </small>
+
+        <br>
+
+        <small>
+        ${pedido.fotosFinal?.length || 0}
+        fotos final
+        </small>
+
+        <br><br>
+
+        <button
+        onclick="verFotos(${
+            pedido.id
+        })">
+
+        📸 Ver Fotos
+
+        </button>
+
+    </div>
+
+</div>
+
+`;
+
+    });
+
+}
+
+// fotos 
+function verFotos(id){
+
+    const historial =
+    JSON.parse(
+        localStorage.getItem(
+            LS_HISTORIAL
+        )
+    ) || [];
+
+    const pedido =
+    historial.find(
+        p => p.id == id
+    );
+
+    if(!pedido) return;
+
+    const contenido =
+    document.getElementById(
+        "contenidoFotos"
+    );
+
+    contenido.innerHTML = "";
+
+    pedido.fotosInicio.forEach(
+        foto => {
+
+            contenido.innerHTML +=
+
+            `
+            <img src="${foto}">
+            `;
+
+        }
+    );
+
+    pedido.fotosFinal.forEach(
+        foto => {
+
+            contenido.innerHTML +=
+
+            `
+            <img src="${foto}">
+            `;
+
+        }
+    );
+
+    document
+    .getElementById(
+        "modalFotos"
+    )
+    .classList
+    .remove("oculto");
+
+}
+
+// cerrar fotos 
+function cerrarFotos(){
+
+    document
+    .getElementById(
+        "modalFotos"
+    )
+    .classList
+    .add("oculto");
+
+}
 
 // exportar
 
@@ -914,35 +1194,17 @@ function confirmarExportar(){
 }
 
 
-// cargar pedido al abrir
-productos =
-pedidoGuardado.productos || [];
-if(pedidoGuardado){
+if(document.getElementById("listaProductos")){
 
-    productos =
-        pedidoGuardado.productos || [];
-
-    fotosInicio =
-        pedidoGuardado.fotosInicio || [];
-
-    fotosFinal =
-        pedidoGuardado.fotosFinal || [];
+    renderProductos();
+    renderFotosInicio();
+    renderFotosFinal();
 
 }
 
-if (!Array.isArray(productos)) {
+if(document.getElementById("listaHistorial")){
 
-    console.error(
-        "Productos no es array",
-        productos
-    );
+    renderHistorial();
 
-    productos = [];
 }
-
-
-renderProductos();
-renderFotosInicio();
-renderFotosFinal();
-
 
